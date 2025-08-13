@@ -9,6 +9,7 @@ function main(){
             console.log('Goodbye!')
             process.exit(0)
         }
+        console.log(command)
     } 
 }
 

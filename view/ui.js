@@ -10,13 +10,11 @@ function displayInitialWelcome(){
 
 
 function getUserInput(){
-    try {
-        const command = prompt('>>> ')
-        return command ? command.trim() : ''
-    } catch (error) {
-        console.error('Error reading input:', error.message)
-        return 'exit'
+    let command
+    while(!utils.isValidCommpand(command)){
+        command = prompt('>>> ')
     }
+    return command 
 }
 
 module.exports = {

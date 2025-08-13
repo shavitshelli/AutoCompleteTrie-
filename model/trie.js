@@ -1,0 +1,35 @@
+
+
+class TrieNode {
+    constructor(value='',children ={},endOfWord = false){
+        this.value = value
+        this.children = children
+        this.endOfWord = endOfWord
+    }
+}
+
+class AutoCompleteTrie {
+    constructor(){
+        this.firstChild = new TrieNode()
+    }
+    
+    addword(word){
+        let {currNode,i} = this._iterateMatchingNode()
+        for(let j=i; j<word.length; j++){
+            let endOfWord = j==word.length-1 ? true : false
+            let newNode = new TrieNode(word[j],{},endOfWord)
+            currNode.children[word[j]] = newNode
+            currNode = newNode
+        }
+    }
+
+    _iterateMatchingNode(word){
+        let i = 0
+        let currNode = this.firstChild
+        while(currNode.children.hasOwnProperty(word[i])){
+            currNode = currNode.children[word[i]]
+            i+=1
+        }
+        return {currNode:currNode, index:i}
+    }
+}
