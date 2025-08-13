@@ -11,9 +11,9 @@ function displayInitialWelcome(){
 
 function getUserInput(){
     let command
-    while(!utils.isValidCommpand(command)){
+    do{
         command = prompt('>>> ')
-    }
+    }while(!utils.isValidCommand(command))
     return command 
 }
 

@@ -14,8 +14,8 @@ class AutoCompleteTrie {
     }
     
     addword(word){
-        let {currNode,i} = this._iterateMatchingNode()
-        for(let j=i; j<word.length; j++){
+        let {currNode,index} = this._iterateMatchingNode(word)
+        for(let j=index; j<word.length; j++){
             let endOfWord = j==word.length-1 ? true : false
             let newNode = new TrieNode(word[j],{},endOfWord)
             currNode.children[word[j]] = newNode
@@ -33,3 +33,5 @@ class AutoCompleteTrie {
         return {currNode:currNode, index:i}
     }
 }
+
+module.exports = AutoCompleteTrie
