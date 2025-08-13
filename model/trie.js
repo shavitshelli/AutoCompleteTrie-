@@ -23,6 +23,11 @@ class AutoCompleteTrie {
         }
     }
 
+    findword(word){
+        let {currNode,index} = this._iterateMatchingNode(word)
+        return currNode.endOfWord && index == word.length
+    }
+
     _iterateMatchingNode(word){
         let i = 0
         let currNode = this.firstChild

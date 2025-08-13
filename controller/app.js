@@ -6,9 +6,10 @@ function main(){
     ui.displayInitialWelcome()
     while(true){
         const command = ui.getUserInput()
-        const {commandName , commandvalue} = phraseCommand(command)
-        const returnValue = commandRefferer(commandName,commandvalue)
-
+        const {commandName , commandValue} = phraseCommand(command)
+        console.log(commandName , commandValue)
+        const returnValue = commandRefferer(commandName,commandValue)
+        ui.commandRefferer(commandName , commandValue , returnValue)
     } 
 }
 

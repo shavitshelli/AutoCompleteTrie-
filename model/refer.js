@@ -3,6 +3,7 @@ const trie = new AutoCompleteTrie()
 
 const functionRefferer = {
     add: word => trie.addword(word),
+    find: word => trie.findword(word),
     exit: exitApp
 }
 
