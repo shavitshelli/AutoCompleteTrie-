@@ -1,9 +1,7 @@
-const VALIDCOMMANDS = ['add','find','complete','help','help','exit']
+const VALIDCOMMANDS = ['add','find','complete','help','exit','use']
 
 
 function isValidCommand(command){
-    let isv = VALIDCOMMANDS.includes(command.split(" ")[0])
-    //console.log(isv)
     return VALIDCOMMANDS.includes(command.split(" ")[0])
 }
 

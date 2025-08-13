@@ -1,10 +1,14 @@
+const { help } = require("yargs")
 const AutoCompleteTrie = require("./trie")
 const trie = new AutoCompleteTrie()
 
 const functionRefferer = {
     add: word => trie.addword(word),
     find: word => trie.findword(word),
-    exit: exitApp
+    complete: prefix => trie.predictWords(prefix),
+    exit: exitApp,
+    help: ()=> {return;},
+    use: word => trie.useword(word),
 }
 
 function commandRefferer(commandName,commandvalue){

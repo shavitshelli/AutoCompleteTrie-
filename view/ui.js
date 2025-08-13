@@ -30,6 +30,9 @@ function commandRefferer(commandName , commandvalue , returnValue){
         case 'help':
             displayhelp()
             break
+        case 'use':
+            displayUse(commandvalue , returnValue)
+            break
         default:
             console.log(`Unknown command: ${commandName}`)
             console.log('Type "help" for available commands')
@@ -43,7 +46,15 @@ function displayFind(word,returnValue){
     returnValue ? console.log(`✓ '${word}' exists in dictionary`): console.log(`✗ '${word}' not found in dictionary`)
 }
 function displayComplete(word,returnValue){
-    console.log(`Suggestions for '${word}':${returnValue}`)
+    console.log(`Suggestions for '${word}':`)
+    if(returnValue && returnValue.length > 0) {
+        returnValue.forEach(item => {
+            console.log(`  ${item.word} (count: ${item.count})`)
+        })
+    }
+}
+function displayUse(word,returnValue){
+    console.log(`✓ Incremented usage for'${word}' now ${returnValue}`)
 }
 
 function displayhelp(){

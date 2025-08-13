@@ -7,10 +7,20 @@ function main(){
     while(true){
         const command = ui.getUserInput()
         const {commandName , commandValue} = phraseCommand(command)
-        console.log(commandName , commandValue)
         const returnValue = commandRefferer(commandName,commandValue)
         ui.commandRefferer(commandName , commandValue , returnValue)
     } 
+
+    // const returnValue1 = commandRefferer('add','cat')
+    // ui.commandRefferer('add' , 'cat' , returnValue1)
+    // const returnValue2 = commandRefferer('add','car')
+    // ui.commandRefferer('add' , 'car' , returnValue2)
+    // const returnValue3 = commandRefferer('add','card')
+    // ui.commandRefferer('add' , 'card' , returnValue3)
+    // const returnValue4 = commandRefferer('complete','ca')
+    // ui.commandRefferer('complete' , 'ca' , returnValue4)
+
+
 }
 
 main()
